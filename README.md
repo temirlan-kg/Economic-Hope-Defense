@@ -1,4 +1,4 @@
-# Konjunkturhoffnung & Defense (Economic Hope & Defense)
+# Economic Hope & Defense
 
 An interactive data visualization website about the link between the European defense industry and economic development in Germany.
 
