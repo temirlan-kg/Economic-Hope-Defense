@@ -6,6 +6,7 @@ University project at TH Nürnberg Georg Simon Ohm
 Course: Data Motion / Interaction (Mirko Schramm), Summer Semester 2026
 
 **Live website:** https://temirlan-kg.github.io/economic-hope-defense/
+**English version:** https://temirlan-kg.github.io/economic-hope-defense/?lang=en
 
 ## About the Project
 
@@ -16,14 +17,19 @@ The website makes this development visible. It guides users through eight chapte
 ## Sections
 
 - **Hero**: Animated HUD-style intro with a pulsing protective shield over a small city skyline, intercepting incoming bombs from both sides.
-- **Overview**: Scrollytelling intro with a choropleth map of Europe that focuses on Germany, the five leading defense nations and the NATO states as you scroll. A country menu opens detail views with each country's top 3 companies.
+- **Overview**: Scrollytelling intro with a choropleth map of Europe showing defense spending in 2024. While scrolling, the map focuses on Germany, then on the five leading defense nations (Germany, France, the United Kingdom, Italy and Poland), and finally on Germany, France and the United Kingdom as centres of the new DefTech start-up scene. A country menu opens detail views with each country's top 3 companies.
 - **Europe's Response**: Four key figures on the European defense boom (SAFE loans, NATO target, planned investments until 2035, share of European companies), shown as glowing circle segments with an animated wave background.
 - **Technology**: Five clickable cards on the most in-demand fields of modern defense: drones, AI & software, cyber defense, New Space and ammunition.
 - **Politics**: A toggle with three views (absolute billions of euros, share of GDP, growth) showing German defense spending until 2029 compared to the EU-27.
 - **Market & Access**: An interactive estimation quiz on the hurdles German DefTech startups face. Users guess and then see the real values, set against an animated cyber network background.
-- **Companies**: A bubble chart comparing ten German and international players in four categories: traditional defense, defense pivot, tech & software and DefTech startups. Matching bubbles are highlighted while scrolling through the text.
+- **Companies**: A bubble chart comparing eleven German and international players in four categories: traditional defense, defense pivot, tech & software and DefTech startups. Matching bubbles are highlighted while scrolling through the text.
 - **Survey**: A carousel with five results from the Bitkom DefTech Survey 2026, shown as grouped, horizontal and stacked bar charts.
 - **Downside: Risks & Open Questions**: A deliberately critical ending with four cards on debt financing, skills shortage, dependence on other countries and whether the boom will last.
+
+## Features
+
+- Dark / light mode
+- Language switch German / English (German is the default; add `?lang=en` to the URL to open the English version directly)
 
 ## Tech Stack
 
@@ -39,8 +45,8 @@ The website makes this development visible. It guides users through eight chapte
 The website is live at the link above. To run it on your own machine (requires Node.js and npm):
 
 ```bash
-git clone https://github.com/temirlan-kg/Konjunkturhoffnung-und-Defense.git
-cd Konjunkturhoffnung-und-Defense/defense-konjunktur
+git clone https://github.com/temirlan-kg/economic-hope-defense.git
+cd economic-hope-defense/defense-konjunktur
 npm install
 npm run dev
 ```
