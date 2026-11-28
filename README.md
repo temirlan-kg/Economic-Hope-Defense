@@ -5,7 +5,7 @@ An interactive data visualization website about the link between the European de
 University project at TH Nürnberg Georg Simon Ohm
 Course: Data Motion / Interaction (Mirko Schramm), Summer Semester 2026
 
-**Live website:** https://temirlan-kg.github.io/Konjunkturhoffnung-und-Defense/
+**Live website:** https://temirlan-kg.github.io/economic-hope-defense/
 
 ## About the Project
 
