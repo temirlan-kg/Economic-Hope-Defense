@@ -1,6 +1,9 @@
 import Highcharts from 'highcharts';
 import 'highcharts/highcharts-more';
 
+// Übersetzung (DE/EN), siehe public/i18n.js
+const t = (s) => (typeof window !== 'undefined' && window.siteT ? window.siteT(s) : s);
+
 let chartBubble = null;
 
 export function initKonzerne(force = false) {
@@ -24,15 +27,15 @@ export function initKonzerne(force = false) {
         animation: { duration: 1400 }
       },
       title: {
-        text: 'Rüstungsunternehmen im Vergleich',
+        text: t('Rüstungsunternehmen im Vergleich'),
         style: { color: textColor, fontSize: '16px' }
       },
       subtitle: {
-        text: 'X = Umsatzwachstum (%)  ·  Y = Defense-Anteil (%)  ·  Größe = Marktkapitalisierung (Mrd. €)',
+        text: t('X = Umsatzwachstum (%)  ·  Y = Defense-Anteil (%)  ·  Größe = Marktkapitalisierung (Mrd. €)'),
         style: { color: mutedColor, fontSize: '11px' }
       },
       xAxis: {
-        title: { text: 'Umsatzwachstum (%)', style: { color: mutedColor } },
+        title: { text: t('Umsatzwachstum (%)'), style: { color: mutedColor } },
         labels: { style: { color: mutedColor } },
         gridLineWidth: 1,
         gridLineColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
@@ -46,11 +49,11 @@ export function initKonzerne(force = false) {
           dashStyle: 'Dash',
           width: 1,
           value: 0,
-          label: { text: 'Kein Wachstum', style: { color: mutedColor, fontSize: '10px' } }
+          label: { text: t('Kein Wachstum'), style: { color: mutedColor, fontSize: '10px' } }
         }]
       },
       yAxis: {
-        title: { text: 'Defense-Anteil (%)', style: { color: mutedColor } },
+        title: { text: t('Defense-Anteil (%)'), style: { color: mutedColor } },
         labels: { style: { color: mutedColor } },
         gridLineWidth: 1,
         gridLineColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
@@ -66,7 +69,7 @@ export function initKonzerne(force = false) {
           dashStyle: 'Dash',
           width: 1,
           value: 50,
-          label: { text: '50 % Defense', style: { color: mutedColor, fontSize: '10px' } }
+          label: { text: t('50 % Defense'), style: { color: mutedColor, fontSize: '10px' } }
         }]
       },
       legend: { enabled: true, itemStyle: { color: textColor } },
@@ -77,10 +80,10 @@ export function initKonzerne(force = false) {
           return `
             <div style="padding:6px">
               <b style="font-size:14px">${this.name}</b><br>
-              <span style="color:${mutedColor}">Umsatzwachstum:</span> <b>${this.x} %</b><br>
-              <span style="color:${mutedColor}">Defense-Anteil:</span> <b>${this.y} %</b><br>
-              <span style="color:${mutedColor}">Marktkapitalisierung:</span> <b>${this.z} Mrd. €</b><br>
-              <span style="color:${mutedColor}">Bewertung:</span> <b>${this.bewertung}</b>
+              <span style="color:${mutedColor}">${t('Umsatzwachstum:')}</span> <b>${this.x} %</b><br>
+              <span style="color:${mutedColor}">${t('Defense-Anteil:')}</span> <b>${this.y} %</b><br>
+              <span style="color:${mutedColor}">${t('Marktkapitalisierung:')}</span> <b>${this.z} ${t('Mrd. €')}</b><br>
+              <span style="color:${mutedColor}">${t('Bewertung:')}</span> <b>${t(this.bewertung)}</b>
             </div>
           `;
         }
@@ -96,7 +99,7 @@ export function initKonzerne(force = false) {
       },
       series: [
     {
-      name: 'Klassische Rüstung',
+      name: t('Klassische Rüstung'),
       color: { radialGradient: { cx: 0.4, cy: 0.3, r: 0.7 }, stops: [[0, 'rgba(255,255,255,0.8)'], [1, '#58a6ff']] },
       data: [
         { name: 'Rheinmetall',         x: 36, y: 85, z: 40,  bewertung: 'Pivot erfolgreich' },
@@ -106,7 +109,7 @@ export function initKonzerne(force = false) {
       ]
     },
     {
-      name: 'Defense-Pivot',
+      name: t('Defense-Pivot'),
       color: { radialGradient: { cx: 0.4, cy: 0.3, r: 0.7 }, stops: [[0, 'rgba(255,255,255,0.8)'], [1, '#6ee7b7']] },
       data: [
         { name: 'Airbus Defence', x: 8,  y: 30, z: 22, bewertung: 'Diversifiziert' },
@@ -122,7 +125,7 @@ export function initKonzerne(force = false) {
       ]
     },
     {
-      name: 'Start-ups / DefTech',
+      name: t('Start-ups / DefTech'),
       color: { radialGradient: { cx: 0.4, cy: 0.3, r: 0.7 }, stops: [[0, 'rgba(255,255,255,0.8)'], [1, '#f59e0b']] },
       data: [
         { name: 'Helsing',         x: 120, y: 100, z: 18, bewertung: 'KI-Drohnen, sehr früh' },
@@ -213,7 +216,7 @@ function highlightSerie(serie) {
   const ziel = serienNamen[serie];
 
   chartBubble.series.forEach(s => {
-    const istAktiv = ziel === null || s.name === ziel;
+    const istAktiv = ziel === null || s.name === t(ziel);
     const istAlleModus = ziel === null;
 
     s.update({

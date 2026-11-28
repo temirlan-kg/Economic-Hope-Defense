@@ -1,5 +1,8 @@
 import Highcharts from 'highcharts';
 
+// Übersetzung (DE/EN), siehe public/i18n.js
+const t = (s) => (typeof window !== 'undefined' && window.siteT ? window.siteT(s) : s);
+
 let chart = null;
 let observer = null;
 let cachedData = null;
@@ -32,18 +35,18 @@ export function initPolitik(force = false) {
         eu: abs.eu.map(v => Math.round((v / abs.eu[0]) * 100))
       };
       einheit = '';
-      yTitel = 'Index (2023 = 100)';
-      titelText = 'Wachstum der Verteidigungsausgaben (Index, 2023 = 100)';
+      yTitel = t('Index (2023 = 100)');
+      titelText = t('Wachstum der Verteidigungsausgaben (Index, 2023 = 100)');
     } else if (istBip) {
       roheDaten = { de: data.zeitverlauf.deutschland_bip, eu: data.zeitverlauf.eu27_bip };
-      einheit = '% des BIP';
-      yTitel = '% des BIP';
-      titelText = 'Verteidigungsausgaben Deutschland & EU-27 (% des BIP)';
+      einheit = t('% des BIP');
+      yTitel = t('% des BIP');
+      titelText = t('Verteidigungsausgaben Deutschland & EU-27 (% des BIP)');
     } else {
       roheDaten = { de: abs.de, eu: abs.eu };
-      einheit = 'Mrd. €';
-      yTitel = 'Milliarden Euro';
-      titelText = 'Verteidigungsausgaben Deutschland & EU-27 (Mrd. €)';
+      einheit = t('Mrd. €');
+      yTitel = t('Milliarden Euro');
+      titelText = t('Verteidigungsausgaben Deutschland & EU-27 (Mrd. €)');
     }
 
     // Lücke in den Jahren finden (z. B. 2026 -> 2029)
@@ -162,7 +165,7 @@ export function initPolitik(force = false) {
           width: 1.5,
           value: 2,
           label: {
-            text: 'NATO-Ziel 2 %',
+            text: t('NATO-Ziel 2 %'),
             style: { color: '#f59e0b', fontSize: '10px' }
           },
           zIndex: 5
@@ -172,7 +175,7 @@ export function initPolitik(force = false) {
           width: 1,
           value: 100,
           label: {
-            text: `Basis ${rohCategories[0]}`,
+            text: `${t('Basis')} ${rohCategories[0]}`,
             style: { color: mutedColor, fontSize: '10px' }
           },
           zIndex: 5
@@ -181,7 +184,7 @@ export function initPolitik(force = false) {
       tooltip: {
         headerFormat: `<div style="display: flex; flex-direction: column; gap: 4px; padding: 4px;">
                         <div class="highcharts-header" style="font-weight: bold; margin-bottom: 4px;">
-                            Jahr {point.key}
+                            ${t('Jahr')} {point.key}
                         </div>`,
         pointFormat: `<div style="display: flex; align-items: center; gap: 8px;">
                         <svg width="10" height="12">
@@ -212,7 +215,7 @@ export function initPolitik(force = false) {
       },
       series: [
         {
-          name: 'Deutschland',
+          name: t('Deutschland'),
           data: deSeriesData,
           color: deColor
         },

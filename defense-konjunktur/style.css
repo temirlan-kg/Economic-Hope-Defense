@@ -2541,3 +2541,13 @@ nav a.nav-active {
     padding: 0 0.5rem;
   }
 }
+/* Sprachumschalter DE / EN */
+.lang-btn {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  min-width: 3rem;
+  justify-content: center;
+}
+@media (max-width: 768px) {
+  .lang-btn { min-width: 2.4rem; }
+}
