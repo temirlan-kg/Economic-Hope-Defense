@@ -10,9 +10,15 @@ Course: Data Motion / Interaction (Mirko Schramm), Summer Semester 2026
 
 ## About the Project
 
-Russia's war of aggression against Ukraine and an increasingly unreliable ally in the USA are fundamentally changing Europe's security situation. Germany is responding with historically high investments: around €152 billion is set to flow into defense by 2029. This turning point affects not only politics but also the economy, industry and innovation.
+European countries, and Germany in particular, are investing more in defense than they have in decades. Germany alone plans around €152 billion by 2029. Most reporting looks at this from a political or military angle. We wanted to look at it from an **economic** angle.
 
-The website makes this development visible. It guides users through eight chapters, combining narrative text with interactive maps, charts, quizzes and a critical closing perspective.
+**Our question:** Can rising defense spending become a driver for the German economy, and who actually benefits from it?
+
+**Our idea:** Instead of a long report, we tell the story with data, step by step. The website takes users through eight chapters, from the big picture in Europe to German budgets, technologies, companies and start-ups. Maps and charts change while scrolling, and users can explore the data themselves: they can click on countries, switch between different views of the same numbers and guess values in a quiz before the real data is revealed.
+
+**Our goal:** To make a complex economic topic easy to understand for a broad audience, and to show both sides. The website does not only present the opportunities of the boom, but ends with a critical chapter on its risks, such as debt, skills shortages and dependence on other countries.
+
+The project combines the two topics of the course: **Data Motion**, telling stories with animated data, and **Data Interaction**, letting users explore data on their own.
 
 ## Sections
 
