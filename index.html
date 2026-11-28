@@ -11,8 +11,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/economic-hope-defense/apple-touch-icon.png" />
   <link rel="manifest" href="/economic-hope-defense/site.webmanifest" />
   <title>Konjunkturhoffnung und Defense</title>
-  <script type="module" crossorigin src="/economic-hope-defense/assets/index-DGgoBOOr.js"></script>
-  <link rel="stylesheet" crossorigin href="/economic-hope-defense/assets/index-BCkK5dS-.css">
+  <!-- Sprachumschaltung DE/EN (muss vor dem restlichen Inhalt laden) -->
+  <script src="/economic-hope-defense/i18n.js"></script>
+  <script type="module" crossorigin src="/economic-hope-defense/assets/index-BCMhxvyA.js"></script>
+  <link rel="stylesheet" crossorigin href="/economic-hope-defense/assets/index-CpbTxsmz.css">
 </head>
 <body>
 
@@ -43,6 +45,9 @@
         </svg>
       </div>
     </div>
+    <button class="toggle-btn lang-btn" id="langToggle" type="button" aria-label="Switch to English">
+      <span class="lang-text">EN</span>
+    </button>
     <button class="toggle-btn" id="themeToggle">
       <svg class="toggle-icon toggle-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
